@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LibraNet — Smart Library Management</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="bg-blob blob-1"></div>
+<div class="bg-blob blob-2"></div>
+<div class="bg-blob blob-3"></div>
+
+<!-- ══ SIDEBAR ══════════════════════════════════════════ -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-mark">
+      <svg width="26" height="26" viewBox="0 0 28 28" fill="none">
+        <rect x="2" y="4" width="7" height="20" rx="1.5" fill="#c9974a"/>
+        <rect x="11" y="2" width="7" height="22" rx="1.5" fill="#e8b96a"/>
+        <rect x="20" y="6" width="6" height="18" rx="1.5" fill="#c9974a" opacity=".7"/>
+      </svg>
+    </div>
+    <div>
+      <div class="logo-name">LibraNet</div>
+      <div class="logo-sub">Management System</div>
+    </div>
+  </div>
+
+  <div class="nav-label">Main Menu</div>
+  <nav class="sidebar-nav">
+    <a class="nav-link active" data-page="dashboard" onclick="showPage('dashboard')">
+      <span class="nav-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></span>
+      Dashboard
+    </a>
+    <a class="nav-link" data-page="books" onclick="showPage('books')">
+      <span class="nav-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>
+      Books Catalog
+    </a>
+    <a class="nav-link" data-page="members" onclick="showPage('members')">
+      <span class="nav-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+      Members
+    </a>
+    <a class="nav-link" data-page="transactions" onclick="showPage('transactions')">
+      <span class="nav-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg></span>
+      Transactions
+    </a>
+    <a class="nav-link" data-page="issue" onclick="showPage('issue')">
+      <span class="nav-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg></span>
+      Issue Book
+    </a>
+  </nav>
+
+  <div class="sidebar-footer">
+    <div class="sys-pill">
+      <span class="sys-dot"></span>
+      <span>All systems online</span>
+    </div>
+  </div>
+</aside>
+
+<!-- ══ MAIN LAYOUT ══════════════════════════════════════ -->
+<div class="main-wrap">
+
+  <!-- Topbar -->
+  <header class="topbar">
+    <button class="hamburger" onclick="toggleSidebar()">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="top-search">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <input type="text" id="globalSearch" placeholder="Search books, members…" oninput="handleGlobalSearch(this.value)" autocomplete="off"/>
+    </div>
+    <div class="top-right">
+      <button class="bell-btn" onclick="showPage('transactions')">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+        <span class="bell-badge" id="overdueCount">0</span>
+      </button>
+      <div class="top-profile">
+        <div class="tp-avatar">LN</div>
+        <div class="tp-info">
+          <div class="tp-name">Librarian</div>
+          <div class="tp-role">Admin</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Pages -->
+  <main class="content">
+
+    <!-- ══ DASHBOARD PAGE ══════════════════════════════ -->
+    <section id="page-dashboard" class="page active">
+      <div class="ph">
+        <div class="ph-left">
+          <div class="eyebrow">Overview</div>
+          <h1 class="ph-title">Good Morning, <em>Librarian</em></h1>
+          <p class="ph-sub">Here's what's happening in your library today.</p>
+        </div>
+        <div class="ph-date" id="heroDate"></div>
+      </div>
+
+      <div class="kpi-row">
+        <div class="kpi kpi-amber">
+          <div class="kpi-label">Total Books</div>
+          <div class="kpi-num" id="stat-books">—</div>
+          <div class="kpi-sub">across all genres</div>
+          <div class="kpi-glyph">📚</div>
+        </div>
+        <div class="kpi kpi-sky">
+          <div class="kpi-label">Active Members</div>
+          <div class="kpi-num" id="stat-members">—</div>
+          <div class="kpi-sub">registered members</div>
+          <div class="kpi-glyph">👥</div>
+        </div>
+        <div class="kpi kpi-emerald">
+          <div class="kpi-label">Books Issued</div>
+          <div class="kpi-num" id="stat-issued">—</div>
+          <div class="kpi-sub">currently on loan</div>
+          <div class="kpi-glyph">📤</div>
+        </div>
+        <div class="kpi kpi-rose">
+          <div class="kpi-label">Overdue</div>
+          <div class="kpi-num" id="stat-overdue">—</div>
+          <div class="kpi-sub">need attention</div>
+          <div class="kpi-glyph">⚠️</div>
+        </div>
+      </div>
+
+      <div class="dash-row">
+        <div class="panel">
+          <div class="panel-head">
+            <span class="panel-title">Recent Activity</span>
+            <button class="panel-link" onclick="showPage('transactions')">View all →</button>
+          </div>
+          <div id="recentActivity"><div class="shimmer"></div></div>
+        </div>
+        <div class="panel">
+          <div class="panel-head">
+            <span class="panel-title">Most Popular</span>
+          </div>
+          <div id="popularBooks"><div class="shimmer"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ BOOKS PAGE ═════════════════════════════════ -->
+    <section id="page-books" class="page">
+      <div class="ph">
+        <div class="ph-left">
+          <div class="eyebrow">Catalog</div>
+          <h1 class="ph-title">Books <em>Collection</em></h1>
+          <p class="ph-sub" id="bookCount">Loading…</p>
+        </div>
+        <button class="btn-prime" onclick="openModal('addBookModal')">＋ Add Book</button>
+      </div>
+      <div class="filter-row">
+        <div class="si-wrap">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+          <input type="text" id="bookSearch" placeholder="Search title, author, ISBN…" oninput="searchBooks(this.value)"/>
+        </div>
+        <select id="genreFilter" class="sel" onchange="searchBooks(document.getElementById('bookSearch').value)">
+          <option value="All">All Genres</option>
+        </select>
+      </div>
+      <div class="books-grid" id="booksGrid"></div>
+    </section>
+
+    <!-- ══ MEMBERS PAGE ═══════════════════════════════ -->
+    <section id="page-members" class="page">
+      <div class="ph">
+        <div class="ph-left">
+          <div class="eyebrow">Directory</div>
+          <h1 class="ph-title">Members <em>Directory</em></h1>
+          <p class="ph-sub" id="memberCount">Loading…</p>
+        </div>
+        <button class="btn-prime" onclick="openModal('addMemberModal')">＋ Add Member</button>
+      </div>
+      <div class="filter-row">
+        <div class="si-wrap">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+          <input type="text" id="memberSearch" placeholder="Search name, email…" oninput="searchMembers(this.value)"/>
+        </div>
+        <select id="statusFilter" class="sel" onchange="searchMembers(document.getElementById('memberSearch').value)">
+          <option value="All">All Status</option>
+          <option value="Active">Active</option>
+          <option value="Inactive">Inactive</option>
+        </select>
+      </div>
+      <div class="panel no-pad">
+        <table class="tbl">
+          <thead><tr>
+            <th>Member</th><th>Contact</th><th>Membership</th>
+            <th>Status</th><th>Loans</th><th>Joined</th><th>Actions</th>
+          </tr></thead>
+          <tbody id="membersBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ══ TRANSACTIONS PAGE ══════════════════════════ -->
+    <section id="page-transactions" class="page">
+      <div class="ph">
+        <div class="ph-left">
+          <div class="eyebrow">Records</div>
+          <h1 class="ph-title">Transaction <em>History</em></h1>
+          <p class="ph-sub" id="txCount">Loading…</p>
+        </div>
+        <select id="txStatusFilter" class="sel" onchange="loadTransactions()">
+          <option value="All">All Transactions</option>
+          <option value="Issued">Issued</option>
+          <option value="Returned">Returned</option>
+        </select>
+      </div>
+      <div class="panel no-pad">
+        <table class="tbl">
+          <thead><tr>
+            <th>Book</th><th>Member</th><th>Issued</th><th>Due</th>
+            <th>Returned</th><th>Status</th><th>Fine</th><th>Action</th>
+          </tr></thead>
+          <tbody id="txBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ══ ISSUE BOOK PAGE ════════════════════════════ -->
+    <section id="page-issue" class="page">
+      <div class="ph">
+        <div class="ph-left">
+          <div class="eyebrow">Lending</div>
+          <h1 class="ph-title">Issue a <em>Book</em></h1>
+          <p class="ph-sub">Select a book and member to create a new loan.</p>
+        </div>
+      </div>
+      <div class="issue-grid">
+        <div class="panel issue-panel">
+          <div class="step-head">
+            <div class="step-num">01</div>
+            <div><div class="step-title">Select Book</div><div class="step-sub">Available books only</div></div>
+          </div>
+          <div class="si-wrap" style="margin-bottom:.75rem">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+            <input type="text" id="issueBookSearch" placeholder="Search books…" oninput="searchIssueBooks(this.value)"/>
+          </div>
+          <div class="pick-list" id="issueBookList"></div>
+          <div class="pick-badge" id="selectedBookBadge" style="display:none"></div>
+        </div>
+
+        <div class="panel issue-panel">
+          <div class="step-head">
+            <div class="step-num">02</div>
+            <div><div class="step-title">Select Member</div><div class="step-sub">Active members only</div></div>
+          </div>
+          <div class="si-wrap" style="margin-bottom:.75rem">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+            <input type="text" id="issueMemberSearch" placeholder="Search members…" oninput="searchIssueMembers(this.value)"/>
+          </div>
+          <div class="pick-list" id="issueMemberList"></div>
+          <div class="pick-badge" id="selectedMemberBadge" style="display:none"></div>
+        </div>
+
+        <div class="panel issue-panel issue-confirm-panel">
+          <div class="step-head">
+            <div class="step-num">03</div>
+            <div><div class="step-title">Loan Duration</div><div class="step-sub">Choose return deadline</div></div>
+          </div>
+          <div class="dur-grid">
+            <label class="dur-chip"><input type="radio" name="dur" value="7"/><span>7 Days</span></label>
+            <label class="dur-chip"><input type="radio" name="dur" value="14" checked/><span>14 Days</span></label>
+            <label class="dur-chip"><input type="radio" name="dur" value="21"/><span>21 Days</span></label>
+            <label class="dur-chip"><input type="radio" name="dur" value="30"/><span>30 Days</span></label>
+          </div>
+          <button class="btn-issue" onclick="issueBook()">Confirm &amp; Issue Book →</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- ══ MODALS ═══════════════════════════════════════════ -->
+<div class="modal-bg" id="addBookModal">
+  <div class="modal-box">
+    <div class="modal-top">
+      <div><div class="modal-eyebrow">New Entry</div><h2 class="modal-h">Add New Book</h2></div>
+      <button class="modal-close" onclick="closeModal('addBookModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="fgrid">
+        <div class="fg full"><label>Title *</label><input type="text" id="book-title" placeholder="Book title"/></div>
+        <div class="fg"><label>Author *</label><input type="text" id="book-author" placeholder="Author name"/></div>
+        <div class="fg"><label>ISBN</label><input type="text" id="book-isbn" placeholder="978-..."/></div>
+        <div class="fg"><label>Genre</label><select id="book-genre"><option>Classic</option><option>Fiction</option><option>Non-Fiction</option><option>Science Fiction</option><option>Fantasy</option><option>Thriller</option><option>Mystery</option><option>Romance</option><option>Biography</option><option>Self-Help</option><option>Technology</option><option>History</option><option>Psychology</option><option>Dystopian</option><option>General</option></select></div>
+        <div class="fg"><label>Publisher</label><input type="text" id="book-publisher" placeholder="Publisher"/></div>
+        <div class="fg"><label>Year</label><input type="number" id="book-year" placeholder="2024" min="1800" max="2030"/></div>
+        <div class="fg"><label>Copies</label><input type="number" id="book-copies" value="1" min="1"/></div>
+        <div class="fg"><label>Cover Color</label><input type="color" id="book-color" value="#c9974a" style="height:44px;cursor:pointer"/></div>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn-ghost" onclick="closeModal('addBookModal')">Cancel</button>
+      <button class="btn-prime" onclick="addBook()">Add Book</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-bg" id="editBookModal">
+  <div class="modal-box">
+    <div class="modal-top">
+      <div><div class="modal-eyebrow">Edit Entry</div><h2 class="modal-h">Edit Book</h2></div>
+      <button class="modal-close" onclick="closeModal('editBookModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="edit-book-id"/>
+      <div class="fgrid">
+        <div class="fg full"><label>Title *</label><input type="text" id="edit-book-title"/></div>
+        <div class="fg"><label>Author *</label><input type="text" id="edit-book-author"/></div>
+        <div class="fg"><label>ISBN</label><input type="text" id="edit-book-isbn"/></div>
+        <div class="fg"><label>Genre</label><select id="edit-book-genre"><option>Classic</option><option>Fiction</option><option>Non-Fiction</option><option>Science Fiction</option><option>Fantasy</option><option>Thriller</option><option>Mystery</option><option>Romance</option><option>Biography</option><option>Self-Help</option><option>Technology</option><option>History</option><option>Psychology</option><option>Dystopian</option><option>General</option></select></div>
+        <div class="fg"><label>Publisher</label><input type="text" id="edit-book-publisher"/></div>
+        <div class="fg"><label>Year</label><input type="number" id="edit-book-year"/></div>
+        <div class="fg"><label>Copies</label><input type="number" id="edit-book-copies" min="1"/></div>
+        <div class="fg"><label>Cover Color</label><input type="color" id="edit-book-color" style="height:44px;cursor:pointer"/></div>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn-ghost" onclick="closeModal('editBookModal')">Cancel</button>
+      <button class="btn-prime" onclick="updateBook()">Save Changes</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-bg" id="addMemberModal">
+  <div class="modal-box">
+    <div class="modal-top">
+      <div><div class="modal-eyebrow">New Member</div><h2 class="modal-h">Add New Member</h2></div>
+      <button class="modal-close" onclick="closeModal('addMemberModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="fgrid">
+        <div class="fg full"><label>Full Name *</label><input type="text" id="member-name" placeholder="Full name"/></div>
+        <div class="fg"><label>Email *</label><input type="email" id="member-email" placeholder="email@example.com"/></div>
+        <div class="fg"><label>Phone</label><input type="text" id="member-phone" placeholder="+1 555-0100"/></div>
+        <div class="fg"><label>Membership</label><select id="member-type"><option>Standard</option><option>Premium</option><option>Student</option></select></div>
+        <div class="fg full"><label>Address</label><input type="text" id="member-address" placeholder="Optional"/></div>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn-ghost" onclick="closeModal('addMemberModal')">Cancel</button>
+      <button class="btn-prime" onclick="addMember()">Add Member</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>
